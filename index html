@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>船橋市役所 公式ポータルサイト（GitHub Pages向けサンプル）</title>
+  <style>
+    :root {
+      --primary: #0f5c4c;
+      --primary-dark: #093d32;
+      --primary-light: #e7f3f0;
+      --accent: #c86d2d;
+      --accent-light: #fdf1e8;
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --text: #1c2421;
+      --muted: #55625d;
+      --border: #d9e2de;
+      --radius: 12px;
+      --shadow: 0 6px 20px rgba(15, 92, 76, 0.08);
+      --font-scale: 1;
+    }
+
+    body.high-contrast {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --text: #000000;
+      --muted: #222222;
+      --border: #000000;
+      --primary: #003d2e;
+      --primary-light: #e6f0ed;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus-visible {
+      text-decoration: underline;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 10px 16px;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(1140px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Utility & Accessibility Bar */
+    .utility-bar {
+      background: var(--primary-dark);
+      color: #ffffff;
+      font-size: 0.85rem;
+      padding: 8px 0;
+    }
+
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .util-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .util-btn:hover,
+    .util-btn[aria-pressed="true"] {
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    /* Header & Nav */
+    header.site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    nav.global-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    nav.global-nav a {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    nav.global-nav a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 0;
+      background: linear-gradient(135deg, #e9f4f1 0%, #f9fbfa 60%, #fdf2e9 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.3;
+      color: var(--primary-dark);
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      flex: 1;
+      border: none;
+      padding: 10px 12px;
+      background: transparent;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-light);
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .quick-tag-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .quick-tag-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-visual svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .visual-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Sections */
+    section.page-section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 10px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+    }
+
+    /* Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-card h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .service-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .service-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    /* News Section */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .news-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .news-item {
+      display: grid;
+      grid-template-columns: 120px 110px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-item:last-child {
+      border-bottom: none;
+    }
+
+    .news-date {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .cat-pill.disaster {
+      background: #fdecec;
+      color: #9e1b1b;
+    }
+
+    .cat-pill.event {
+      background: var(--accent-light);
+      color: #8f4510;
+    }
+
+    /* Highlights / Custom Illustrations */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .highlight-card svg {
+      width: 100%;
+      height: 165px;
+      display: block;
+    }
+
+    .highlight-body {
+      padding: 16px;
+    }
+
+    .highlight-body h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .highlight-body p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Custom Access Diagram (No Google Maps) */
+    .access-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .route-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .route-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .route-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .access-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .diagram-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f9fbfa;
+      padding: 10px;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .info-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .info-panel h3 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .info-panel dl {
+      margin: 12px 0 0;
+      font-size: 0.9rem;
+    }
+
+    .info-panel dt {
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 8px;
+    }
+
+    .info-panel dd {
+      margin: 2px 0 0;
+      color: var(--text);
+    }
+
+    /* Search Result Banner */
+    .search-result-box {
+      display: none;
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .search-result-box.visible {
+      display: block;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--primary-dark);
+      color: #eef5f3;
+      padding: 34px 0 24px;
+      margin-top: 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    footer h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+    }
+
+    footer li {
+      margin-bottom: 6px;
+    }
+
+    footer a {
+      color: #cde8e1;
+    }
+
+    .footer-bottom {
+      padding-top: 16px;
+      font-size: 0.82rem;
+      color: #c5dad4;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .access-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-toggle {
+        display: inline-block;
+      }
+
+      nav.global-nav {
+        display: none;
+        width: 100%;
+        padding-bottom: 10px;
+      }
+
+      nav.global-nav.open {
+        display: block;
+      }
+
+      nav.global-nav ul {
+        flex-direction: column;
+      }
+
+      .header-main {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .news-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">本文へ移動</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>千葉県船橋市 行政情報ポータル（GitHub Pages 静的配信用テンプレート）</span>
+      <div class="utility-controls" role="group" aria-label="文字サイズと表示設定">
+        <button type="button" class="util-btn" id="font-down" aria-label="文字を小さくする">A-</button>
+        <button type="button" class="util-btn" id="font-reset" aria-label="文字サイズを標準に戻す">標準</button>
+        <button type="button" class="util-btn" id="font-up" aria-label="文字を大きくする">A+</button>
+        <button type="button" class="util-btn" id="contrast-toggle" aria-pressed="false">ハイコントラスト</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-main">
+      <a href="#top" class="brand" id="top">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <rect width="44" height="44" rx="10" fill="#0f5c4c" />
+          <circle cx="22" cy="18" r="7" fill="#f7b267" />
+          <path d="M9 32 Q22 25 35 32 L35 37 L9 37 Z" fill="#89c9b8" />
+          <path d="M12 27 Q22 22 32 27" stroke="#ffffff" stroke-width="2" fill="none" />
+        </svg>
+        <span>
+          <span class="brand-title">船橋市役所</span>
+          <span class="brand-sub">FUNABASHI CITY OFFICIAL PORTAL</span>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="global-nav">
+        メニュー
+      </button>
+
+      <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+        <ul>
+          <li><a href="#services">くらし・手続き</a></li>
+          <li><a href="#news">お知らせ</a></li>
+          <li><a href="#highlights">市内の魅力</a></li>
+          <li><a href="#access">庁舎案内・徒歩図</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">東京湾の恵みと都市のにぎわい・船橋市</span>
+          <h1>市民のくらしを支える<br />船橋市役所ポータル</h1>
+          <p>
+            住民票や各種届出、子育て・福祉、防災情報、市内スポットの案内をまとめた静的Webサイトです。外部マップや外部画像リンクを使わず、独自SVG図解とクライアント側検索を搭載しています。
+          </p>
+
+          <form class="search-box" id="search-form" role="search">
+            <label for="search-input" class="skip-link">手続きや情報を検索</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="例：住民票、マイナンバー、子育て、防災、出張所"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-primary">検索</button>
+          </form>
+
+          <div class="quick-tags">
+            <span>よく調べられる項目：</span>
+            <button type="button" class="quick-tag-btn" data-keyword="住民票">住民票・戸籍</button>
+            <button type="button" class="quick-tag-btn" data-keyword="子育て">子育て・教育</button>
+            <button type="button" class="quick-tag-btn" data-keyword="防災">防災・ごみ</button>
+            <button type="button" class="quick-tag-btn" data-keyword="出張所">出張所・窓口</button>
+          </div>
+
+          <div class="search-result-box" id="search-results" aria-live="polite"></div>
+        </div>
+
+        <div class="hero-visual">
+          <!-- Custom SVG Scene: Funabashi Cityscape, Bay & Anchor/Wave Motif -->
+          <svg viewBox="0 0 520 330" role="img" aria-label="船橋市の街並みと東京湾、市庁舎をイメージしたイラスト">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d8eef8" />
+                <stop offset="100%" stop-color="#f5fbf8" />
+              </linearGradient>
+              <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0f5c4c" />
+                <stop offset="100%" stop-color="#1d7a8c" />
+              </linearGradient>
+            </defs>
+
+            <rect width="520" height="330" fill="url(#skyGrad)" />
+            <circle cx="435" cy="62" r="28" fill="#ffd166" opacity="0.9" />
+
+            <!-- Distant Hills & Trees -->
+            <path d="M0 190 Q130 145 260 182 T520 165 L520 230 L0 230 Z" fill="#b7dec9" />
+
+            <!-- City Hall & Civic Buildings -->
+            <rect x="65" y="120" width="90" height="105" rx="4" fill="#ffffff" stroke="#0f5c4c" stroke-width="2.5" />
+            <rect x="78" y="135" width="16" height="16" rx="2" fill="#cde5de" />
+            <rect x="102" y="135" width="16" height="16" rx="2" fill="#cde5de" />
+            <rect x="126" y="135" width="16" height="16" rx="2" fill="#cde5de" />
+            <rect x="78" y="160" width="16" height="16" rx="2" fill="#cde5de" />
+            <rect x="102" y="160" width="16" height="16" rx="2" fill="#cde5de" />
+            <rect x="126" y="160" width="16" height="16" rx="2" fill="#cde5de" />
+            <rect x="98" y="192" width="24" height="33" rx="2" fill="#0f5c4c" />
+            <text x="110" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#093d32">市庁舎エリア</text>
+
+            <!-- Modern Commercial & Station Towers -->
+            <rect x="180" y="95" width="68" height="130" rx="4" fill="#eaf3f0" stroke="#26547c" stroke-width="2" />
+            <rect x="262" y="132" width="84" height="93" rx="4" fill="#ffffff" stroke="#26547c" stroke-width="2" />
+            <rect x="362" y="148" width="76" height="77" rx="4" fill="#fdf3ea" stroke="#c86d2d" stroke-width="2" />
+
+            <!-- Park Trees -->
+            <circle cx="465" cy="198" r="18" fill="#3a8b5c" />
+            <rect x="462" y="212" width="6" height="14" fill="#6d4c3d" />
+            <circle cx="492" cy="204" r="14" fill="#52a675" />
+            <rect x="489" y="216" width="5" height="10" fill="#6d4c3d" />
+
+            <!-- Tokyo Bay Water -->
+            <rect x="0" y="225" width="520" height="105" fill="url(#seaGrad)" />
+            <path d="M0 245 Q65 236 130 245 T260 245 T390 245 T520 245" stroke="#8de0cc" stroke-width="2.5" fill="none" />
+            <path d="M0 272 Q80 264 160 272 T320 272 T480 272 T520 272" stroke="#ffffff" stroke-width="1.5" opacity="0.45" fill="none" />
+
+            <!-- Sailboat on Bay -->
+            <path d="M345 256 L395 256 L386 266 L354 266 Z" fill="#ffffff" />
+            <line x1="370" y1="226" x2="370" y2="256" stroke="#ffffff" stroke-width="2.5" />
+            <polygon points="370,228 392,251 370,251" fill="#f7b267" />
+
+            <!-- Bottom Banner Label -->
+            <rect x="16" y="288" width="488" height="30" rx="6" fill="rgba(9, 61, 50, 0.85)" />
+            <text x="260" y="308" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">
+              船橋市（人口約64万人・中核市）｜自家製SVGグラフィックで表示中
+            </text>
+          </svg>
+          <div class="visual-caption">※ 外部画像URLや外部地図サービスを使用せず、HTML内のSVGで描画しています。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>くらし・行政手続き</h2>
+          <span>GitHub Pages上で案内ページ・チェックリストを掲載できる構成例</span>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card" data-tags="住民票 戸籍 転入 転出 マイナンバー 証明書">
+            <h3>戸籍・住民登録・マイナンバー</h3>
+            <p>転入・転出・転居の届出や、住民票の写し・印鑑登録証明書などの発行案内です。</p>
+            <ul>
+              <li>引越し手続き（転入・転出・転居届）</li>
+              <li>マイナンバーカードの申請・受取案内</li>
+              <li>各種証明書の窓口・コンビニ交付案内</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-tags="子育て 保育園 幼稚園 児童手当 教育 学校">
+            <h3>子育て・教育・子ども支援</h3>
+            <p>妊娠・出産から保育施設、就学、児童手当や医療費助成までの制度を整理できます。</p>
+            <ul>
+              <li>保育所・認定こども園の利用案内</li>
+              <li>児童手当・子ども医療費助成の手続き</li>
+              <li>市立小中学校・図書館・青少年施設</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-tags="健康 福祉 高齢者 介護 医療 予防接種">
+            <h3>健康・医療・福祉・介護</h3>
+            <p>健康診査、予防接種、国民健康保険、高齢者福祉や介護保険サービスの情報です。</p>
+            <ul>
+              <li>国民健康保険・後期高齢者医療の窓口</li>
+              <li>各種健診・予防接種スケジュール</li>
+              <li>地域包括支援センター・介護相談</li>
+            </ul>
+          </article>
+
+          <article class="service-card" data-tags="防災 ごみ 収集 リサイクル 道路 公園">
+            <h3>防災・ごみ・まちづくり</h3>
+            <p>災害時の避難情報、家庭ごみの分別・収集日、道路や公園の整備・維持管理の案内です。</p>
+            <ul>
+              <li>防災マップ・避難所・ハザード情報</li>
+              <li>燃やすごみ・資源・粗大ごみの出し方</li>
+              <li>上下水道・道路・市営公園の案内</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>お知らせ・新着情報</h2>
+          <span>カテゴリボタンを押すと一覧を絞り込めます</span>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="お知らせカテゴリ">
+          <button type="button" class="filter-btn active" data-category="all">すべて</button>
+          <button type="button" class="filter-btn" data-category="notice">行政・手続き</button>
+          <button type="button" class="filter-btn" data-category="event">イベント・講座</button>
+          <button type="button" class="filter-btn" data-category="disaster">防災・安全</button>
+        </div>
+
+        <div class="news-list" id="news-list"></div>
+      </div>
+    </section>
+
+    <section id="highlights" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>船橋市の魅力と地域資源（SVGイラスト）</h2>
+          <span>外部画像を使わず、テーマごとのイラストカードを配置</span>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <svg viewBox="0 0 360 165" role="img" aria-label="ふなばしアンデルセン公園風の風車と緑地のイラスト">
+              <rect width="360" height="165" fill="#e6f5ec" />
+              <circle cx="295" cy="40" r="20" fill="#ffe082" />
+              <path d="M0 125 Q90 100 180 122 T360 112 L360 165 L0 165 Z" fill="#8fd1a6" />
+              <!-- Windmill Tower -->
+              <polygon points="155,125 170,62 185,125" fill="#ffffff" stroke="#2d6a4f" stroke-width="2" />
+              <rect x="165" y="102" width="10" height="23" fill="#c86d2d" />
+              <!-- Blades -->
+              <g transform="translate(170, 74)">
+                <line x1="-32" y1="-22" x2="32" y2="22" stroke="#2d6a4f" stroke-width="3" />
+                <line x1="-22" y1="32" x2="22" y2="-32" stroke="#2d6a4f" stroke-width="3" />
+                <circle r="5" fill="#c86d2d" />
+              </g>
+              <text x="18" y="30" font-size="13" font-weight="bold" fill="#1b4332">緑と花・公園レジャー</text>
+            </svg>
+            <div class="highlight-body">
+              <h3>豊かな緑地と体験スポット</h3>
+              <p>広大な公園や花壇、自然観察を楽しめるエリアなど、家族で過ごせるスポットが点在します。</p>
+            </div>
+          </article>
+
+          <article class="highlight-card">
+            <svg viewBox="0 0 360 165" role="img" aria-label="東京湾の漁港と海苔・水産物をイメージしたイラスト">
+              <rect width="360" height="165" fill="#e1f2f7" />
+              <rect x="0" y="102" width="360" height="63" fill="#1b6ca8" />
+              <path d="M0 116 Q60 109 120 116 T240 116 T360 116" stroke="#90e0ef" stroke-width="2" fill="none" />
+              <!-- Lighthouse / Pier -->
+              <rect x="260" y="64" width="16" height="44" fill="#ffffff" stroke="#023e8a" stroke-width="2" />
+              <polygon points="256,64 268,48 280,64" fill="#d62828" />
+              <!-- Fishing Boat -->
+              <path d="M85 112 L155 112 L144 125 L96 125 Z" fill="#ffffff" stroke="#023e8a" stroke-width="1.5" />
+              <rect x="108" y="100" width="22" height="12" fill="#f77f00" />
+              <text x="18" y="30" font-size="13" font-weight="bold" fill="#023e8a">東京湾・港湾と水産</text>
+            </svg>
+            <div class="highlight-body">
+              <h3>海辺の活気と食文化</h3>
+              <p>東京湾に面した立地を生かし、漁業や海辺のにぎわい、地元食材の魅力を発信しています。</p>
+            </div>
+          </article>
+
+          <article class="highlight-card">
+            <svg viewBox="0 0 360 165" role="img" aria-label="鉄道駅周辺の商業・文化拠点のイラスト">
+              <rect width="360" height="165" fill="#fdf3ea" />
+              <rect x="0" y="128" width="360" height="37" fill="#495057" />
+              <line x1="0" y1="146" x2="360" y2="146" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="10 8" />
+              <!-- Buildings -->
+              <rect x="45" y="54" width="64" height="74" rx="3" fill="#ffffff" stroke="#0f5c4c" stroke-width="2" />
+              <rect x="124" y="38" width="76" height="90" rx="3" fill="#e7f3f0" stroke="#0f5c4c" stroke-width="2" />
+              <rect x="216" y="62" width="88" height="66" rx="3" fill="#ffffff" stroke="#c86d2d" stroke-width="2" />
+              <text x="18" y="30" font-size="13" font-weight="bold" fill="#7f3b0d">交通結節点・商業文化</text>
+            </svg>
+            <div class="highlight-body">
+              <h3>アクセスの良さと都市機能</h3>
+              <p>複数の鉄道路線が交差し、通勤・通学や買い物、文化施設への移動がしやすい都市基盤を備えています。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="access" class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>庁舎案内・オリジナル徒歩ルート図（Googleマップ不使用）</h2>
+          <span>出発駅を選択するとSVG模式図と徒歩目安が切り替わります</span>
+        </div>
+
+        <div class="access-card">
+          <div class="route-tabs" role="tablist" aria-label="最寄り駅からの徒歩ルート選択">
+            <button type="button" class="route-btn active" data-route="funabashi">JR・東武 船橋駅（徒歩約5〜7分）</button>
+            <button type="button" class="route-btn" data-route="keisei">京成船橋駅（徒歩約5分）</button>
+            <button type="button" class="route-btn" data-route="tokaidai">東海神駅（徒歩約12〜15分）</button>
+          </div>
+
+          <div class="access-layout">
+            <div class="diagram-box">
+              <!-- Custom Schematic Walking Map (Pure SVG, No External Map API) -->
+              <svg id="route-diagram" viewBox="0 0 560 300" role="img" aria-label="船橋市役所周辺の徒歩ルート模式図">
+                <rect width="560" height="300" rx="8" fill="#eef4f1" />
+
+                <!-- City Blocks -->
+                <rect x="40" y="40" width="150" height="80" rx="6" fill="#ffffff" stroke="#cbd8d2" />
+                <text x="115" y="84" text-anchor="middle" font-size="12" fill="#55625d">駅前商業エリア</text>
+
+                <rect x="230" y="40" width="130" height="80" rx="6" fill="#ffffff" stroke="#cbd8d2" />
+                <text x="295" y="84" text-anchor="middle" font-size="12" fill="#55625d">市街地ブロック</text>
+
+                <rect x="40" y="165" width="150" height="90" rx="6" fill="#ffffff" stroke="#cbd8d2" />
+                <text x="115" y="214" text-anchor="middle" font-size="12" fill="#55625d">京成線・南口方面</text>
+
+                <!-- Main Roads -->
+                <rect x="0" y="132" width="560" height="22" fill="#dce4e0" />
+                <text x="280" y="147" text-anchor="middle" font-size="11" fill="#495651">市道・歩行者動線イメージ（模式図）</text>
+
+                <rect x="200" y="0" width="22" height="300" fill="#dce4e0" />
+
+                <!-- Destination: City Hall -->
+                <rect x="395" y="155" width="135" height="105" rx="8" fill="#0f5c4c" stroke="#093d32" stroke-width="2.5" />
+                <text x="462" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">船橋市役所</text>
+                <text x="462" y="216" text-anchor="middle" font-size="11" fill="#d8efe9">本庁舎（モデル表示）</text>
+                <text x="462" y="238" text-anchor="middle" font-size="11" fill="#ffd166">★ 目的地</text>
+
+                <!-- Station Nodes -->
+                <g id="node-funabashi">
+                  <rect x="55" y="48" width="120" height="34" rx="6" fill="#26547c" />
+                  <text x="115" y="69" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">JR・東武 船橋駅</text>
+                </g>
+
+                <g id="node-keisei">
+                  <rect x="55" y="212" width="120" height="34" rx="6" fill="#1d7a8c" />
+                  <text x="115" y="233" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">京成船橋駅</text>
+                </g>
+
+                <g id="node-tokaidai">
+                  <rect x="240" y="48" width="115" height="34" rx="6" fill="#7f3b0d" />
+                  <text x="297" y="69" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#ffffff">東海神駅</text>
+                </g>
+
+                <!-- Active Route Path -->
+                <path
+                  id="active-route-path"
+                  d="M 115 82 L 115 143 L 395 143 L 395 205"
+                  fill="none"
+                  stroke="#c86d2d"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="9 6"
+                />
+              </svg>
+            </div>
+
+            <div class="info-panel" id="route-info">
+              <h3>JR・東武 船橋駅からの案内</h3>
+              <p>駅前エリアから南東方向へ進み、市役所本庁舎へ向かう徒歩ルートの目安です。</p>
+              <dl>
+                <dt>徒歩時間の目安</dt>
+                <dd id="info-time">約5〜7分（信号待ちにより変動します）</dd>
+                <dt>ルートの特徴</dt>
+                <dd id="info-desc">駅周辺は人通りや店舗が多く、案内に沿って進みやすい経路です。</dd>
+                <dt>窓口受付時間（例）</dt>
+                <dd>月〜金曜日 8:30〜17:00（祝日・年末年始を除く ※休日開庁日は別途確認）</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>船橋市役所（ポータル見本）</h3>
+          <p style="font-size:0.88rem; margin:0; color:#d7ece6;">
+            〒273-8501 千葉県船橋市湊町2-10-25<br />
+            ※ 本ページはGitHub Pages公開用の静的HTMLサンプルです。最新制度や正確な開庁日は公式案内をご確認ください。
+          </p>
+        </div>
+
+        <div>
+          <h3>ページ内リンク</h3>
+          <ul>
+            <li><a href="#services">くらし・行政手続き</a></li>
+            <li><a href="#news">お知らせ・新着情報</a></li>
+            <li><a href="#highlights">船橋市の魅力（SVG）</a></li>
+            <li><a href="#access">庁舎案内・徒歩ルート図</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>GitHub Pages 運用メモ</h3>
+          <ul>
+            <li>単一 <code>index.html</code> としてそのまま配置可能</li>
+            <li>Google Maps APIキーや外部画像URLは不使用</li>
+            <li>文字サイズ変更・ハイコントラスト切替に対応</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© Funabashi City Portal Template (Static HTML / SVG)</span>
+        <span>外部マップ非使用・SVG画像内蔵</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const newsData = [
+        {
+          date: "2026-12-10",
+          category: "notice",
+          label: "行政・手続き",
+          title: "年末年始の窓口業務・各種証明書発行スケジュールのお知らせ",
+          keywords: "窓口 証明書 住民票 年末年始 手続き"
+        },
+        {
+          date: "2026-12-07",
+          category: "event",
+          label: "イベント・講座",
+          title: "親子で参加できる冬の公園自然観察会・工作ワークショップ",
+          keywords: "子育て 公園 イベント 子ども 体験"
+        },
+        {
+          date: "2026-12-03",
+          category: "disaster",
+          label: "防災・安全",
+          title: "冬期の火災予防・避難経路と防災備蓄品の点検ポイント",
+          keywords: "防災 避難 安全 火災 備蓄"
+        },
+        {
+          date: "2026-11-28",
+          category: "notice",
+          label: "行政・手続き",
+          title: "市内出張所・連絡所におけるマイナンバーカード関連手続きの案内",
+          keywords: "出張所 マイナンバー 窓口 手続き"
+        },
+        {
+          date: "2026-11-22",
+          category: "event",
+          label: "イベント・講座",
+          title: "市民向け健康づくり講座・ウォーキングマップ配布のご案内",
+          keywords: "健康 福祉 講座 ウォーキング"
+        }
+      ];
+
+      const routeDetails = {
+        funabashi: {
+          title: "JR・東武 船橋駅からの案内",
+          summary: "駅前エリアから南東方向へ進み、市役所本庁舎へ向かう徒歩ルートの目安です。",
+          time: "約5〜7分（信号待ちにより変動します）",
+          desc: "駅周辺は人通りや店舗が多く、案内に沿って進みやすい経路です。",
+          path: "M 115 82 L 115 143 L 395 143 L 395 205"
+        },
+        keisei: {
+          title: "京成船橋駅からの案内",
+          summary: "京成船橋駅周辺から北東方向へ進み、本庁舎へ向かう徒歩ルートの目安です。",
+          time: "約5分（混雑状況により変動します）",
+          desc: "市街地を通る比較的フラットな動線で、ベビーカーや車椅子でも移動しやすい経路です。",
+          path: "M 115 212 L 115 143 L 395 143 L 395 205"
+        },
+        tokaidai: {
+          title: "東海神駅からの案内",
+          summary: "東海神駅から南方向へ進み、市役所本庁舎へ向かう徒歩ルートの目安です。",
+          time: "約12〜15分（信号待ちにより変動します）",
+          desc: "住宅・商業エリアを抜けて南下するルートです。時間に余裕を持って移動してください。",
+          path: "M 297 82 L 297 143 L 395 143 L 395 205"
+        }
+      };
+
+      // Font scale & High contrast controls
+      let fontScale = 1;
+      const fontDownBtn = document.getElementById("font-down");
+      const fontResetBtn = document.getElementById("font-reset");
+      const fontUpBtn = document.getElementById("font-up");
+      const contrastBtn = document.getElementById("contrast-toggle");
+
+      function applyFontScale() {
+        document.documentElement.style.setProperty("--font-scale", String(fontScale));
+      }
+
+      fontDownBtn.addEventListener("click", () => {
+        fontScale = Math.max(0.875, Number((fontScale - 0.0625).toFixed(4)));
+        applyFontScale();
+      });
+
+      fontResetBtn.addEventListener("click", () => {
+        fontScale = 1;
+        applyFontScale();
+      });
+
+      fontUpBtn.addEventListener("click", () => {
+        fontScale = Math.min(1.25, Number((fontScale + 0.0625).toFixed(4)));
+        applyFontScale();
+      });
+
+      contrastBtn.addEventListener("click", () => {
+        const isHigh = document.body.classList.toggle("high-contrast");
+        contrastBtn.setAttribute("aria-pressed", String(isHigh));
+      });
+
+      // Mobile navigation toggle
+      const navToggle = document.getElementById("nav-toggle");
+      const globalNav = document.getElementById("global-nav");
+      navToggle.addEventListener("click", () => {
+        const expanded = navToggle.getAttribute("aria-expanded") === "true";
+        navToggle.setAttribute("aria-expanded", String(!expanded));
+        globalNav.classList.toggle("open", !expanded);
+      });
+
+      // Render News & Category Filtering
+      const newsListEl = document.getElementById("news-list");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      let activeCategory = "all";
+
+      function renderNews() {
+        const filtered =
+          activeCategory === "all"
+            ? newsData
+            : newsData.filter((item) => item.category === activeCategory);
+
+        newsListEl.innerHTML = filtered
+          .map(
+            (item) => `
+          <div class="news-item">
+            <span class="news-date">${item.date}</span>
+            <span class="cat-pill ${item.category}">${item.label}</span>
+            <a href="#services">${item.title}</a>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCategory = btn.dataset.category;
+          renderNews();
+        });
+      });
+
+      renderNews();
+
+      // Client-side Search across Services & News
+      const searchForm = document.getElementById("search-form");
+      const searchInput = document.getElementById("search-input");
+      const searchResults = document.getElementById("search-results");
+      const quickTagBtns = document.querySelectorAll(".quick-tag-btn");
+
+      function runSearch(rawQuery) {
+        const q = rawQuery.trim().toLowerCase();
+        if (!q) {
+          searchResults.classList.remove("visible");
+          searchResults.innerHTML = "";
+          return;
+        }
+
+        const matchedServices = Array.from(document.querySelectorAll(".service-card"))
+          .filter((card) => {
+            const text = (card.textContent + " " + (card.dataset.tags || "")).toLowerCase();
+            return text.includes(q);
+          })
+          .map((card) => ({
+            title: card.querySelector("h3").textContent,
+            href: "#services"
+          }));
+
+        const matchedNews = newsData
+          .filter((item) => {
+            const text = (item.title + " " + item.label + " " + item.keywords).toLowerCase();
+            return text.includes(q);
+          })
+          .map((item) => ({
+            title: `[${item.date}] ${item.title}`,
+            href: "#news"
+          }));
+
+        const total = matchedServices.length + matchedNews.length;
+        if (total === 0) {
+          searchResults.innerHTML = `<strong>「${escapeHtml(rawQuery)}」</strong> に一致する項目は見つかりませんでした。「住民票」「子育て」「防災」「出張所」などで試してみてください。`;
+        } else {
+          const itemsHtml = [
+            ...matchedServices.map((s) => `<li>手続き分野：<a href="${s.href}">${escapeHtml(s.title)}</a></li>`),
+            ...matchedNews.map((n) => `<li>お知らせ：<a href="${n.href}">${escapeHtml(n.title)}</a></li>`)
+          ].join("");
+          searchResults.innerHTML = `<strong>「${escapeHtml(rawQuery)}」</strong> の検索結果（${total}件）<ul style="margin:8px 0 0; padding-left:20px;">${itemsHtml}</ul>`;
+        }
+        searchResults.classList.add("visible");
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        runSearch(searchInput.value);
+      });
+
+      quickTagBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const kw = btn.dataset.keyword || "";
+          searchInput.value = kw;
+          runSearch(kw);
+        });
+      });
+
+      // Walking Route Diagram Switcher
+      const routeBtns = document.querySelectorAll(".route-btn");
+      const activeRoutePath = document.getElementById("active-route-path");
+      const routeInfoEl = document.getElementById("route-info");
+
+      routeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          routeBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const key = btn.dataset.route;
+          const info = routeDetails[key];
+          if (!info) return;
+
+          activeRoutePath.setAttribute("d", info.path);
+          routeInfoEl.innerHTML = `
+            <h3>${escapeHtml(info.title)}</h3>
+            <p>${escapeHtml(info.summary)}</p>
+            <dl>
+              <dt>徒歩時間の目安</dt>
+              <dd>${escapeHtml(info.time)}</dd>
+              <dt>ルートの特徴</dt>
+              <dd>${escapeHtml(info.desc)}</dd>
+              <dt>窓口受付時間（例）</dt>
+              <dd>月〜金曜日 8:30〜17:00（祝日・年末年始を除く ※休日開庁日は別途確認）</dd>
+            </dl>
+          `;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
